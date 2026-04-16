@@ -1,65 +1,49 @@
-## PromptChecker (Windows)
+🔍 PromptChecker
+I built PromptChecker because I was tired of the "metadata scavenger hunt." Whether it’s a complex ComfyUI workflow or a standard Automatic1111 (A1111) generation, sometimes you just want to see the prompt and the seed without launching a heavy application or hunting through logs.
 
-PromptChecker extracts prompt and generation settings from AI-generated images.
+This is a simple, honest tool designed to solve that specific pain point. It extracts prompts, samplers, and settings from AI-generated images and presents them in a clean, human-readable way.
 
-It supports:
-- desktop app (`Tkinter`)
-- web app (`FastAPI`)
-- desktop UX features: drag-and-drop, thumbnail preview, copy prompt, export JSON report
+✨ Key Features
+Zero-Effort Inspection: Just drag and drop an image to see exactly how it was made.
 
-## Quick Start (Recommended)
+Multi-Platform Support: Includes both a Desktop App (Tkinter) for quick local use and a Web App (FastAPI) if you prefer a browser interface.
 
-### Run desktop app
-Double-click:
-- `Run PromptChecker.bat`
+Workflow Preservation: Supports the prompt JSON and workflow metadata from ComfyUI, plus the standard parameters chunk from A1111.
 
-### Run web app
-Double-click:
-- `Run Web Checker.bat`
+Shareable Reports: Export settings to JSON if you need to document your process or share it with others.
 
-Both scripts automatically:
-- create `.venv` (first run only)
-- install/update dependencies
-- start the app
+Portability: Includes a script to bundle the app into a single .exe for easy sharing.
 
-## Build a shareable EXE
+🚀 Quick Start
+You don't need to manually set up Python environments; I've automated the boring parts.
 
-Run:
+For Desktop (Recommended)
+Download the repository.
 
-```bat
-build_windows.bat
-```
+Double-click Run PromptChecker.bat.
 
-Output:
-- `dist\PromptChecker.exe`
+Note: On the first run, it will automatically create a virtual environment and install what it needs.
 
-This is the file you can share with other Windows users.
+For Web UI
+Double-click Run Web Checker.bat.
 
-## What to include in ZIP for sharing
+Open your browser to the local address provided (usually http://127.0.0.1:8000).
 
-Minimum:
-- `PromptChecker.exe`
-- optional `README.txt`
+🛠 Metadata Compatibility
+Stable Diffusion / A1111: Reads the parameters metadata in PNGs.
 
-Do not include:
-- `.venv`
-- source code
-- `requirements.txt`
-- `build` folder
+ComfyUI: Parses the full JSON workflow and prompt data.
 
-Suggested ZIP layout:
-- `PromptChecker-v1.0.0/`
-- `PromptChecker-v1.0.0/PromptChecker.exe`
-- `PromptChecker-v1.0.0/README.txt`
+JPG/WebP: Supports basic EXIF text fields when available.
 
-## Metadata support
+[!IMPORTANT]
+Honest Limitation: If you downloaded an image from a platform that strips metadata (like Discord, Twitter/X, or some hosting sites), this tool—and any other tool—cannot recover the prompt. The data must be present in the file.
 
-Commonly supported:
-- Stable Diffusion / Automatic1111 (`parameters` in PNG metadata)
-- ComfyUI (`prompt` JSON / `workflow` metadata)
-- basic EXIF text fields from JPG/WebP when present
+📦 Sharing the App
+If you want to give this to a friend who doesn't have Python installed:
 
-## Important note
+Run build_windows.bat.
 
-If a platform/app stripped image metadata during upload/export, prompt/settings cannot be recovered.
+Go to the dist/ folder and grab PromptChecker.exe.
 
+Zip it up with a simple README.txt and you're good to go!
